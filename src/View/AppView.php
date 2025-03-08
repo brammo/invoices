@@ -17,6 +17,8 @@ class AppView extends View
      */
     public function initialize(): void
     {
-        $this->addHelper('Html');
+        $this->addHelper('Html', ['className' => 'BootstrapUI.Html']);
+        $this->addHelper('Form', ['className' => 'BootstrapUI.Form']);
+        $this->addHelper('Paginator', ['className' => 'BootstrapUI.Paginator']);
     }
 }
