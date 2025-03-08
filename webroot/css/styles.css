@@ -1,0 +1,141 @@
+/**
+ * CSS Styles
+ */
+
+:root {
+  --app-primary-color: #012970;
+  --app-light-color: #f6f9ff;
+  --app-headre-height: 60px;
+  --app-sidebar-width: 300px;
+  --app-shadow-color: rgba(1, 41, 112, 0.1);
+ 
+  --bs-body-bg: var(--app-light-color);
+}
+
+/* 
+ * Header
+ */
+
+header {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--app-headre-height);
+  padding-left: 1.25rem;
+  background-color: white;
+  box-shadow: 0 2px 1rem var(--app-shadow-color);
+  z-index: 999;
+}
+
+.logo {
+  font-weight: bold;
+  line-height: 1;
+  color: var(--app-primary-color);
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+@media (min-width: 1200px) {
+  header .logo {
+      width: 280px;
+  }
+}
+
+.toggle-sidebar-btn {
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--app-primary-color);
+}
+
+/*
+ * Sidebar
+ */
+
+.sidebar {
+  position: fixed;
+  top: var(--app-headre-height);
+  left: 0;
+  bottom: 0;
+  width: var(--app-sidebar-width);
+  padding: 1.25rem;
+  background-color: white;
+  box-shadow: 0 0 1rem var(--app-shadow-color);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #aab7cf transparent;
+  z-index: 998;
+  transition: all 0.3s;
+}
+
+@media (min-width: 1200px) {
+  .toggle-sidebar .sidebar {
+    left: calc(var(--app-sidebar-width) * -1);
+  }
+}
+
+.sidebar-nav {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sidebar-nav .nav-item {
+  margin-bottom: .25rem;
+}
+
+.sidebar-nav .nav-link {
+  display: flex;
+  align-items: center;
+  padding: .75rem 1rem;
+  border-radius: .25rem;
+  font-weight: 600;
+  transition: 0.3s;
+  color: var(--app-primary-color);
+  text-decoration: none;
+}
+
+.sidebar-nav .nav-link i {
+  margin-right: .75rem;
+  color: #899bbd;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link:active,
+.sidebar-nav .nav-link.active {
+  background-color: var(--app-light-color);
+  color: #4154f1;
+}
+
+.sidebar-nav .nav-link:hover i,
+.sidebar-nav .nav-link:active i,
+.sidebar-nav .nav-link.active i {
+  color: #4154f1;
+}
+
+/*
+ * Main
+ */
+
+main {
+
+}
+
+/*
+ * Footer
+ */
+
+footer {
+
+}
+
+/*
+ * Card
+ */
+.card {
+  background-color: white;
+  border: none;
+  box-shadow: 0 0 1.5rem var(--app-shadow-color);
+}
