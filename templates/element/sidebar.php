@@ -13,7 +13,10 @@ $menu = [
         'icon' => 'journal-text'
     ],
     'Clients' => [
-        'icon' => 'people'
+        'icon' => 'person-vcard'
+    ],
+    'Companies' => [
+        'icon' => 'briefcase'
     ],
 ];
 

@@ -13,6 +13,7 @@ echo $this->element('header');
         <?= $this->element('pageHeader') ?>
         <section class="page-content pb-3 py-lg-3">
             <div class="container-lg ms-lg-0">
+                <?= $this->Flash->render() ?>
                 <?= $this->fetch('content') ?>
             </div>
         </section>

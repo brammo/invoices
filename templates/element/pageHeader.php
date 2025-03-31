@@ -10,7 +10,7 @@ if ($this->get('hidePageHeader')) {
 }
 
 $this->Breadcrumbs->prepend(
-    $this->Html->icon('house-door'), 
+    $this->Html->icon('grid') . ' ' . __('Dashboard'), 
     ['controller' => 'Dashboard', 'action' => 'index'],
     ['title' => __('Dashboard')]
 );

@@ -20,6 +20,7 @@ class AppView extends View
         $this->addHelper('Flash', ['className' => 'BootstrapUI.Flash']);
         $this->addHelper('Html', ['className' => 'BootstrapUI.Html']);
         $this->addHelper('Form', ['className' => 'BootstrapUI.Form']);
+        $this->addHelper('Breadcrumbs', ['className' => 'BootstrapUI.Breadcrumbs']);
         $this->addHelper('Paginator', ['className' => 'BootstrapUI.Paginator']);
         $this->addHelper('Authentication.Identity');
     }
