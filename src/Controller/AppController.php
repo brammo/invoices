@@ -19,6 +19,10 @@ class AppController extends Controller
     {
         parent::initialize();
 
+        // Load flash component
         $this->loadComponent('Flash');
+
+        // Load authentication component
+        $this->loadComponent('Authentication.Authentication');
     }
 }

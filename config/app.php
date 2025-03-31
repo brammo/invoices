@@ -51,9 +51,9 @@ return [
      */
     'App' => [
         'namespace' => 'App',
-        'encoding' => env('APP_ENCODING', 'UTF-8'),
-        'defaultLocale' => env('APP_DEFAULT_LOCALE', 'en_US'),
-        'defaultTimezone' => env('APP_DEFAULT_TIMEZONE', 'UTC'),
+        'encoding' => 'UTF-8',
+        'defaultLocale' => 'bg',
+        'defaultTimezone' => 'Europe/Sofia',
         'base' => false,
         'dir' => 'src',
         'webroot' => 'webroot',
@@ -444,4 +444,16 @@ return [
         'safeTld' => env('DEBUG_KIT_SAFE_TLD', null),
         'ignoreAuthorization' => env('DEBUG_KIT_IGNORE_AUTHORIZATION', false),
     ],
+
+    /**
+     * Authentication
+     */
+    'Auth' => [
+        'loginUrl' => [
+            'plugin' => null,
+            'controller' => 'User',
+            'action' => 'login'
+        ],
+    ],
+    
 ];
