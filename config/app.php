@@ -52,7 +52,7 @@ return [
     'App' => [
         'namespace' => 'App',
         'encoding' => 'UTF-8',
-        'defaultLocale' => 'bg',
+        'defaultLocale' => 'en',
         'defaultTimezone' => 'Europe/Sofia',
         'base' => false,
         'dir' => 'src',
@@ -462,6 +462,26 @@ return [
             'controller' => 'User',
             'action' => 'login'
         ],
+    ],
+
+    /**
+     * Client
+     */
+    'Client' => [
+        'statuses' => [
+            'Active',
+            'Inactive'
+        ]
+    ],
+
+    /**
+     * Status
+     */
+    'Status' => [
+        'colors' => [
+            'Active' => 'success',
+            'Inactive' => 'danger'
+        ]
     ],
     
 ];
