@@ -446,6 +446,14 @@ return [
     ],
 
     /**
+     * Brand
+     */
+    'Brand' => [
+        'name' => 'Reflect Invoices',
+        'logo' => '<span class="fs-4 text-secondary fw-bold">Reflect <span class="text-primary">Invoices</span></span>'
+    ],
+
+    /**
      * Authentication
      */
     'Auth' => [

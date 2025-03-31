@@ -5,31 +5,49 @@
  * @var \App\View\AppView $this
  */
 
-use Cake\Routing\Router;
-
 $menu = [
     'Dashboard' => [
-        'title' => 'Dashboard',
         'icon' => 'grid'
     ],
     'Invoices' => [
-        'title' => 'Invoices',
         'icon' => 'journal-text'
     ],
+    'Clients' => [
+        'icon' => 'people'
+    ],
 ];
+
+$currentController = $this->request->getParam('controller');
 ?>
-<aside class="sidebar" id="sidebar">
-    <ul class="sidebar-nav">
-        <?php foreach ($menu as $controller => $item): ?>
-            <?php
-            $active = $controller == $this->request->getParam('controller');
-            ?>
-            <li class="nav-item">
-                <a href="<?= Router::url(['controller' => $controller, 'action' => 'index']) ?>" class="nav-link<?php if ($active) { ?> active<?php } ?>">
-                    <?= $this->Html->icon($item['icon']) ?>
-                    <span><?= h(__($item['title'])) ?></span>
-                </a>
-            </li>
-        <?php endforeach ?>
-    </ul>
+<aside class="sidebar offcanvas-lg offcanvas-start bg-white shadow-sm" tabindex="-1" id="sidebar" aria-labelledby="sidebarOffcanvasLabel">
+    <div class="offcanvas-header">
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" data-bs-target="#sidebar"></button>
+    </div>
+    <div class="offcanvas-body p-lg-3">
+        <ul class="nav nav-pills flex-column flex-grow-1 mb-auto">
+            <?php foreach ($menu as $name => $item): ?>
+                <li class="nav-item">
+                    <?php
+                    $title = $item['title'] ?? __($name);
+                    if (isset($item['icon'])) {
+                        $title = $this->Html->icon($item['icon']) . ' ' . $title;
+                    }
+                    $controller = $item['controller'] ?? $name;
+                    $url = [
+                        'controller' => $controller, 
+                        'action' => 'index'
+                    ];
+                    $options = [
+                        'escape' => false,
+                        'class' => 'nav-link'
+                    ];
+                    if ($controller == $currentController) {
+                        $options['class'] .= ' active';
+                    }
+                    echo $this->Html->link($title, $url, $options);
+                    ?>
+                </li>
+            <?php endforeach ?>
+        </ul>
+    </div>
 </aside>
