@@ -7,6 +7,18 @@
 
 $name = $this->Identity->get('name');
 
+$menu = [
+    [
+        'title' => 'Account',
+        'icon' => 'person-vcard',
+        'url' => ['controller' => 'Account', 'action' => 'index'],
+    ],
+    [
+        'title' => 'Log out',
+        'icon' => 'box-arrow-right',
+        'url' => ['controller' => 'User', 'action' => 'logout'],
+    ],
+];
 ?>
 <ul class="navbar-nav">
     <li class="nav-item dropdown">
@@ -14,23 +26,15 @@ $name = $this->Identity->get('name');
             <?= $this->Html->icon('person-circle') ?>
         </button>
         <ul class="dropdown-menu dropdown-menu-end position-absolute">
-            <li>
-                <?= $this->Html->link(
-                        __('Profile'), 
-                        ['controller' => 'User', 'action' => 'profile'],
-                        ['class' => 'dropdown-item']
-                    ) 
-                ?>
-            </li>
-            <li><hr class="dropdown-divider"></li>
-            <li>
-                <?= $this->Html->link(
-                        __('Log out'), 
-                        ['controller' => 'User', 'action' => 'logout'],
-                        ['class' => 'dropdown-item']
-                    ) 
-                ?>
-            </li>
+            <?php 
+            foreach ($menu as $item) {
+                $title = __($item['title']);
+                if (isset($item['icon'])) {
+                    $title = $this->Html->icon($item['icon']) . ' ' . $title;
+                }
+                echo $this->Html->link($title, $item['url'], ['escape' => false, 'class' => 'dropdown-item']); 
+            }
+            ?>
         </ul>
     </li>
 </ul>
