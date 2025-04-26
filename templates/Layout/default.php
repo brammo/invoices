@@ -12,7 +12,7 @@ echo $this->element('header');
     <main class="flex-grow-1">
         <?= $this->element('pageHeader') ?>
         <section class="page-content pb-3 py-lg-3">
-            <div class="container-lg ms-lg-0">
+            <div class="container-lg">
                 <?= $this->Flash->render() ?>
                 <?= $this->fetch('content') ?>
             </div>
