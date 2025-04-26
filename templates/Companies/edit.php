@@ -20,11 +20,14 @@ $this->extend('/Layout/default');
                 <div class="col-md">
                     <?= $this->Form->control('address', ['rows' => 4]) ?>
                     <?= $this->Form->control('country_id') ?>
-                </div>
-                <div class="col-md">
                     <?= $this->Form->control('reg_number', ['label' => __('Registration Number')]) ?>
                     <?= $this->Form->control('vat_number', ['label' => __('VAT Number')]) ?>
                     <?= $this->Form->control('representative', ['label' => __('Representative')]) ?>
+                </div>
+                <div class="col-md">
+                    <?= $this->Form->control('email') ?>
+                    <?= $this->Form->control('telephone') ?>
+                    <?= $this->Form->control('website') ?>
                 </div>
             </div>
         </div>

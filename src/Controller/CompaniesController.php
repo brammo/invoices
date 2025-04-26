@@ -21,13 +21,13 @@ class CompaniesController extends AppController
     {
         $userId = $this->Authentication->getIdentity()->get('id');
 
-        $query = $this->Companies->find()
+        $companies = $this->Companies->find()
             ->where(['user_id' => $userId])
-            ->contain('Countries');
+            ->orderBy('Companies.name')
+            ->contain('Countries')
+            ->all();
 
-        $this->set('companies', $this->paginate($query, [
-            'order' => ['Companies.name' => 'asc'],
-        ]));
+        $this->set(compact('companies'));
     }
 
     /**
@@ -77,7 +77,7 @@ class CompaniesController extends AppController
             $company->country_id = 34;
         }
 
-        $countries = $this->Companies->Countries->find('list', order: 'name')->all();
+        $countries = $this->Companies->Countries->find('list', order: 'Countries.name')->all();
         $this->set(compact('company', 'countries'));
 
         return null;
@@ -114,7 +114,7 @@ class CompaniesController extends AppController
             $this->Flash->error(__('The company could not be saved.') . ' ' . __('Please, try again.'));
         }
 
-        $countries = $this->Companies->Countries->find('list', order: 'name')->all();
+        $countries = $this->Companies->Countries->find('list', order: 'Countries.name')->all();
         $this->set(compact('company', 'countries'));
 
         return null;
