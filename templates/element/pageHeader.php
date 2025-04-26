@@ -10,19 +10,21 @@ if ($this->get('hidePageHeader')) {
 }
 
 $this->Breadcrumbs->prepend(
-    $this->Html->icon('grid') . ' ' . __('Dashboard'), 
+    $this->Html->icon('grid'), 
     ['controller' => 'Dashboard', 'action' => 'index'],
     ['title' => __('Dashboard')]
 );
 ?>
-<section class="page-header d-md-flex align-items-center p-3">
-    <div>
+<section class="page-header">
+    <div class="container py-3">
         <?= $this->Breadcrumbs->render() ?>
-        <h1 class="mt-0 mb-2 mb-md-0 fs-3 fw-bold">
-            <?= h($this->fetch('title')) ?>
-        </h1>
-    </div>
-    <div class="buttons ms-md-auto">
-        <?= $this->fetch('buttons') ?>
+        <div class="d-md-flex mt-2">
+            <h1 class="mt-0 mb-2 mb-md-0 fs-3 fw-bold">
+                <?= h($this->fetch('title')) ?>
+            </h1>
+            <div class="buttons ms-md-auto">
+                <?= $this->fetch('buttons') ?>
+            </div>
+        </div>
     </div>
 </section>
