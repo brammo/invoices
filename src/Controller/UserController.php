@@ -10,6 +10,7 @@ use Cake\Http\Response;
 /**
  * User Controller
  *
+ * @property \App\Model\Table\usersTable $Users
  */
 class UserController extends AppController
 {
@@ -40,11 +41,11 @@ class UserController extends AppController
     }
 
     /**
-     * Displays a login form
+     * Login form
      * 
-     * @return \Cake\Http\Response|null|void Renders the form or redirects to the dashboard
+     * @return \Cake\Http\Response|null Renders the form or redirects to the dashboard
      */
-    public function login()
+    public function login(): ?Response
     {
         $result = $this->Authentication->getResult();
 
@@ -56,6 +57,8 @@ class UserController extends AppController
         if ($this->request->is('post')) {
             $this->Flash->error(__('Invalid email or password'));
         }
+
+        return null;
     }
 
     /**
@@ -71,30 +74,25 @@ class UserController extends AppController
     }
 
     /**
-     * Displays a registration form
+     * Registration form
      * 
-     * @return \Cake\Http\Response|null|void
+     * @return \Cake\Http\Response|null Renders the form or redirects to the dashboard
      */
-    public function register()
+    public function register(): ?Response 
     {
         $user = $this->Users->newEmptyEntity();
 
         if ($this->request->is('post')) {
             $user = $this->Users->patchEntity($user, $this->request->getData());
             $user->status = 'active';
-            if ($Users->save($user)) {
+            if ($this->Users->save($user)) {
                 $this->Flash->success(__('Your account has been created successfuly'));
                 return $this->redirect('/');
             }
         }
 
         $this->set(compact('user'));
-    }
 
-    public function profile()
-    {
-        $user = $this->Authentication->getIdentity()->getOriginalData();
-
-        $this->set(compact('user'));
+        return null;
     }
 }

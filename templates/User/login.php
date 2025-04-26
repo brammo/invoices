@@ -5,9 +5,9 @@
  * @var \App\View\AppView $this
  */
 
-$this->assign('title', __('Login'));
-
 $this->extend('/Layout/user');
+
+$this->assign('title', __('Login'));
 ?>
 <div class="card mb-3">
     <div class="card-body p-4">

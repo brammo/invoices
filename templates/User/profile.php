@@ -5,11 +5,11 @@
  * @var \App\View\AppView $this
  */
 
-$this->assign('title', __('Profile'));
+$this->extend('/Layout/default');
 
+$this->assign('title', __('Profile'));
 $this->Breadcrumbs->add(__('Account'));
 
-$this->extend('/Layout/default');
 ?>
 <div class="card">
     <div class="card-body">
