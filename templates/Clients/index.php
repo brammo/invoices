@@ -17,7 +17,7 @@ if ($clients->isEmpty()) {
     return;
 }
 
-$statusColors = Configure::read('Statuse.colors');
+$statusColors = Configure::read('Status.colors');
 ?>
 <div class="card">
     <div class="card-body p-3">
@@ -50,7 +50,7 @@ $statusColors = Configure::read('Statuse.colors');
                                         [
                                             'action' => 'edit', 
                                             $client->id, 
-                                            '?' => ['return' => (string)$this->request->getUri()]
+                                            '?' => ['redirect' => (string)$this->request->getUri()]
                                         ], 
                                         ['style' => 'compact', 'size' => 'sm']
                                     ) 

@@ -81,7 +81,7 @@ class ClientsController extends AppController
             $client->country_id = 34;
         }
 
-        $countries = $this->Clients->Countries->find('list', order: 'name')->all();
+        $countries = $this->Clients->Countries->find('list', order: 'Countries.name')->all();
         $this->set(compact('client', 'countries'));
 
         return null;
@@ -112,13 +112,13 @@ class ClientsController extends AppController
 
             if ($this->Clients->save($client)) {
                 $this->Flash->success(__('The client has been saved.'));
-                return $this->redirect($this->request->getQuery('return') ?? ['action' => 'index']);
+                return $this->redirect($this->request->getQuery('redirect') ?? ['action' => 'index']);
             }
 
             $this->Flash->error(__('The client could not be saved.') . ' ' . __('Please, try again.'));
         }
 
-        $countries = $this->Clients->Countries->find('list', order: 'name')->all();
+        $countries = $this->Clients->Countries->find('list', order: 'Countries.name')->all();
         $this->set(compact('client', 'countries'));
 
         return null;

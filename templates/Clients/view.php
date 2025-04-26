@@ -16,13 +16,13 @@ $this->Breadcrumbs->add(__('Clients'), ['action' => 'index']);
 $this->append('buttons', $this->Button->edit([
     'action' => 'edit', 
     $client->id,
-    '?' => ['return' => (string)$this->request->getUri()]
+    '?' => ['redirect' => (string)$this->request->getUri()]
 ]));
 if ($invoices->isEmpty()) {
     $this->append('buttons', $this->Button->delete(['action' => 'delete', $client->id]));
 }
 
-$statusColors = Configure::read('Statuse.colors');
+$statusColors = Configure::read('Status.colors');
 ?>
 <div class="card">
     <div class="card-body">
