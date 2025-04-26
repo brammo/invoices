@@ -52,7 +52,7 @@ return [
     'App' => [
         'namespace' => 'App',
         'encoding' => 'UTF-8',
-        'defaultLocale' => 'en',
+        'defaultLocale' => 'bg',
         'defaultTimezone' => 'Europe/Sofia',
         'base' => false,
         'dir' => 'src',
