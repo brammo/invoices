@@ -483,5 +483,24 @@ return [
             'Inactive' => 'danger'
         ]
     ],
-    
+
+    /**
+     * Sidebar
+     */
+     'Sidebar' => [
+        'menu' => [
+            'Dashboard' => [
+                'icon' => 'grid'
+            ],
+            'Invoices' => [
+                'icon' => 'journal-text'
+            ],
+            'Clients' => [
+                'icon' => 'person-vcard'
+            ],
+            'Companies' => [
+                'icon' => 'briefcase'
+            ],
+        ]
+     ],    
 ];
