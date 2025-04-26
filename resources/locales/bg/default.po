@@ -1,0 +1,193 @@
+msgid "Account"
+msgstr "Акаунт"
+
+msgid "Active"
+msgstr "Активен"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Actions"
+msgstr "Действия"
+
+msgid "Already have an account?"
+msgstr "Вече имаш акаунт?"
+
+msgid "Cancel"
+msgstr "Откажи"
+
+msgid "Client"
+msgstr "Клиент"
+
+msgid "Clients"
+msgstr "Клиенти"
+
+msgid "Companies"
+msgstr "Фирми"
+
+msgid "Company"
+msgstr "Фирма"
+
+msgid "Country"
+msgstr "Държава"
+
+msgid "Create"
+msgstr "Създай"
+
+msgctxt "noun"
+msgid "Create"
+msgstr "Създаване"
+
+msgid "Create an Account"
+msgstr "Създаване на акаунт"
+
+msgid "Currency"
+msgstr "Валута"
+
+msgid "Dashboard"
+msgstr "Табло"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Delete"
+msgstr "Изтрий"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Don\'t have account?"
+msgstr "Нямаш акаунт?"
+
+msgid "Edit"
+msgstr "Редактирай"
+
+msgctxt "noun"
+msgid "Edit"
+msgstr "Редактиране"
+
+msgid "Email"
+msgstr "Имейл"
+
+msgid "Inactive"
+msgstr "Неактивен"
+
+msgid "Invalid email or password"
+msgstr "Невалиден имайл или парола"
+
+msgid "Invoice"
+msgstr "Фактура"
+
+msgid "Invoices"
+msgstr "Фактури"
+
+msgid "Log in"
+msgstr "Влез"
+
+msgid "Log out"
+msgstr "Излез"
+
+msgid "Name"
+msgstr "Име"
+
+msgid "Number"
+msgstr "Номер"
+
+msgid "Page {{page}} of {{pages}}, {{current}} records out of {{count}} total"
+msgstr "Страница {{page}} от {{pages}}, {{current}} записа от общо {{count}}"
+
+msgid "Password"
+msgstr "Парола"
+
+msgid "Please, try again."
+msgstr "Моля, опитайте отново."
+
+msgid "Price"
+msgstr "Цена"
+
+msgid "Profile"
+msgstr "Профил"
+
+msgid "Quantity"
+msgstr "Количество"
+
+msgid "Remember me"
+msgstr "Запомни ме"
+
+msgid "Register"
+msgstr "Регистрирай се"
+
+msgid "Registration Number"
+msgstr "ЕИК"
+
+msgid "Reg. Number"
+msgstr "ЕИК"
+
+msgid "Representative"
+msgstr "МОЛ"
+
+msgid "Save"
+msgstr "Запиши"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Telephone"
+msgstr "Телефон"
+
+msgid "The client has been deleted."
+msgstr "Клиентът беше изтрит."
+
+msgid "The client has been saved."
+msgstr "Клиентът беше записан."
+
+msgid "The client could not be deleted."
+msgstr "Клиентът не може да бъде изтрит."
+
+msgid "The client could not be saved."
+msgstr "Клиентът не може да бъде записан."
+
+msgid "The company has been deleted."
+msgstr "Фирмата беше изтрита."
+
+msgid "The company has been saved."
+msgstr "Фирмата беше записана."
+
+msgid "The company could not be saved."
+msgstr "Фирмата не може да бъде записана."
+
+msgid "The company could not be deleted."
+msgstr "Фирмата не може да бъде изтрита."
+
+msgid "The invoice has been deleted."
+msgstr "Фактурата беше изтрита."
+
+msgid "The invoice has been saved."
+msgstr "Фактурата беше записана."
+
+msgid "The invoice could not be saved."
+msgstr "Фактурата не може да бъде записана."
+
+msgid "The invoice could not be deleted."
+msgstr "Фактурата не може да бъде изтрита."
+
+msgid "Town"
+msgstr "Град"
+
+msgid "Total"
+msgstr "Общо"
+
+msgid "Your account has been created successfuly"
+msgstr "Твоят акаунт беше създаден успешно"
+
+msgid "Your Email"
+msgstr "Твоят имейл"
+
+msgid "Your Name"
+msgstr "Твоето име"
+
+msgid "VAT Number"
+msgstr "ИН по ЗДДС"
+
+msgid "Website"
+msgstr "Уебсайт"
