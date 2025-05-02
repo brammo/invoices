@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
-use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
 use Cake\Validation\Validator;
@@ -39,13 +38,14 @@ class InvoiceItemsTable extends Table
     {
         parent::initialize($config);
 
-        $this->setTable('invoice_items');
         $this->setDisplayField('title');
-        $this->setPrimaryKey('id');
 
         $this->belongsTo('Invoices', [
-            'foreignKey' => 'invoice_id',
             'joinType' => 'INNER',
+        ]);
+
+        $this->addBehavior('ADmad/Sequence.Sequence', [
+            'scope' => ['invoice_id']
         ]);
     }
 
@@ -76,11 +76,6 @@ class InvoiceItemsTable extends Table
             ->nonNegativeInteger('quantity')
             ->requirePresence('quantity', 'create')
             ->notEmptyString('quantity');
-
-        $validator
-            ->nonNegativeInteger('position')
-            ->requirePresence('position', 'create')
-            ->notEmptyString('position');
 
         return $validator;
     }
