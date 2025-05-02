@@ -4,13 +4,12 @@
  * Invoices view template
  * 
  * @var \App\View\AppView $this
- * @var \App\Model\Entity\Invoice
+ * @var \App\Model\Entity\Invoice $invoice
  */
-
-$this->extend('/Layout/default');
 
 $number = sprintf('%010d', $invoice->number);
 
+$this->extend('/Layout/default');
 $this->assign('title', $number);
 $this->Breadcrumbs->add(__('Invoices'), ['action' => 'index']);
 $this->append(
@@ -21,7 +20,10 @@ $this->append(
         '?' => ['redirect' => (string)$this->request->getUri()]
     ])
 );
-$this->append('buttons', $this->Button->delete(['action' => 'delete', $invoice->id]));
+$this->append(
+    'buttons',
+    $this->Button->delete(['action' => 'delete', $invoice->id])
+);
 ?>
 <div class="card">
     <div class="card-body p-xl-4">

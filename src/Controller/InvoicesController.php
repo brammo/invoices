@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Controller;
@@ -75,17 +76,23 @@ class InvoicesController extends AppController
             $this->Flash->error(__('The invoice could not be saved.') . ' ' . __('Please, try again.'));
         }
 
-        $clients = $this->Invoices->Clients->find('list')
-            ->where(['user_id' => $userId])
-            ->orderBy('name')
-            ->all();
+        $this->set(compact('invoice'));
 
-        $companies = $this->Invoices->Companies->find('list')
-            ->where(['user_id' => $userId])
-            ->orderBy('name')
-            ->all();
+        $this->set(
+            'clients',
+            $this->Invoices->Clients->find('list')
+                ->where(['user_id' => $userId, 'status' => 'Active'])
+                ->orderBy('name')
+                ->all()
+        );
 
-        $this->set(compact('invoice', 'clients', 'companies'));
+        $this->set(
+            'companies',
+            $this->Invoices->Companies->find('list')
+                ->where(['user_id' => $userId])
+                ->orderBy('name')
+                ->all()
+        );
 
         return null;
     }
@@ -117,23 +124,29 @@ class InvoicesController extends AppController
 
             if ($this->Invoices->save($invoice)) {
                 $this->Flash->success(__('The invoice has been saved.'));
-                return $this->redirect(['action' => 'index']);
+                return $this->redirect($this->request->getQuery('redirect') ?: ['action' => 'index']);
             }
 
             $this->Flash->error(__('The invoice could not be saved.') . ' ' . __('Please, try again.'));
         }
 
-        $clients = $this->Invoices->Clients->find('list')
-            ->where(['user_id' => $userId])
-            ->orderBy('name')
-            ->all();
+        $this->set(compact('invoice'));
 
-        $companies = $this->Invoices->Companies->find('list')
-            ->where(['user_id' => $userId])
-            ->orderBy('name')
-            ->all();
+        $this->set(
+            'clients',
+            $this->Invoices->Clients->find('list')
+                ->where(['user_id' => $userId])
+                ->orderBy('name')
+                ->all()
+        );
 
-        $this->set(compact('invoice', 'clients', 'companies'));
+        $this->set(
+            'companies',
+            $this->Invoices->Companies->find('list')
+                ->where(['user_id' => $userId])
+                ->orderBy('name')
+                ->all()
+        );
 
         return null;
     }

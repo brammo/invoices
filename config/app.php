@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Application configuration
  */
@@ -454,6 +455,26 @@ return [
     ],
 
     /**
+     * Sidebar
+     */
+    'Sidebar' => [
+        'menu' => [
+            'Dashboard' => [
+                'icon' => 'grid'
+            ],
+            'Invoices' => [
+                'icon' => 'journal-text'
+            ],
+            'Clients' => [
+                'icon' => 'person-vcard'
+            ],
+            'Companies' => [
+                'icon' => 'briefcase'
+            ],
+        ]
+    ],
+
+    /**
      * Authentication
      */
     'Auth' => [
@@ -485,22 +506,26 @@ return [
     ],
 
     /**
-     * Sidebar
+     * Invoice
      */
-     'Sidebar' => [
-        'menu' => [
-            'Dashboard' => [
-                'icon' => 'grid'
-            ],
-            'Invoices' => [
-                'icon' => 'journal-text'
-            ],
-            'Clients' => [
-                'icon' => 'person-vcard'
-            ],
-            'Companies' => [
-                'icon' => 'briefcase'
-            ],
-        ]
-     ],    
+     'Invoice' => [
+        'types' => [
+            'Invoice',
+            'Proforma Invoice',
+            'Credit Notice',
+            'Debit Notice'
+        ],
+        'currencies' => [
+            'BGN' => 'Bulgarian Lev',
+            'EUR' => 'Euro',
+            'GBP' => 'British Pound'
+        ],
+        'vatPercents' => [
+            0,
+            9,
+            20,
+        ],
+    ],
+
+
 ];

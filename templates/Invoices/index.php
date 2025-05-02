@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Invoices index template
  * 
@@ -7,10 +8,8 @@
  */
 
 $this->extend('/Layout/default');
-
 $this->assign('title', __('Invoices'));
 $this->append('buttons', $this->Button->create(['action' => 'add']));
-
 ?>
 <div class="card">
     <div class="card-body p-3">
@@ -30,10 +29,10 @@ $this->append('buttons', $this->Button->create(['action' => 'add']));
                         <tr>
                             <td class="text-end">
                                 <?= $this->Html->link(
-                                        $invoice->number, 
-                                        ['action' => 'view', $invoice->id],
-                                        ['class' => 'btn btn-outline-primary btn-sm w-100']
-                                    ) 
+                                    $invoice->number,
+                                    ['action' => 'view', $invoice->id],
+                                    ['class' => 'btn btn-outline-primary btn-sm w-100']
+                                )
                                 ?>
                             </td>
                             <td><?= h($invoice->client->name) ?></td>
@@ -43,13 +42,13 @@ $this->append('buttons', $this->Button->create(['action' => 'add']));
                             </td>
                             <td class="action">
                                 <?= $this->Button->edit(
-                                        [
-                                            'action' => 'edit', 
-                                            $invoice->id,
-                                            '?' => ['redirect' => (string)$this->request->getUri()]
-                                        ], 
-                                        ['style' => 'compact', 'size' => 'sm']
-                                    ) 
+                                    [
+                                        'action' => 'edit',
+                                        $invoice->id,
+                                        '?' => ['redirect' => (string)$this->request->getUri()]
+                                    ],
+                                    ['style' => 'compact', 'size' => 'sm']
+                                )
                                 ?>
                             </td>
                         </tr>

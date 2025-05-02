@@ -4,6 +4,9 @@ msgstr "Акаунт"
 msgid "Active"
 msgstr "Активен"
 
+msgid "Add row"
+msgstr "Добави ред"
+
 msgid "Address"
 msgstr "Адрес"
 
@@ -12,6 +15,12 @@ msgstr "Действия"
 
 msgid "Already have an account?"
 msgstr "Вече имаш акаунт?"
+
+msgid "British Pound"
+msgstr "Британски паунд"
+
+msgid "Bulgarian Lev"
+msgstr "Български лев"
 
 msgid "Cancel"
 msgstr "Откажи"
@@ -37,6 +46,9 @@ msgstr "Създай"
 msgctxt "noun"
 msgid "Create"
 msgstr "Създаване"
+
+msgid "Create Account"
+msgstr "Създавай акаунт"
 
 msgid "Create an Account"
 msgstr "Създаване на акаунт"
@@ -68,6 +80,9 @@ msgstr "Редактиране"
 
 msgid "Email"
 msgstr "Имейл"
+
+msgid "Euro"
+msgstr "Евро"
 
 msgid "Inactive"
 msgstr "Неактивен"
@@ -171,6 +186,9 @@ msgstr "Фактурата не може да бъде записана."
 msgid "The invoice could not be deleted."
 msgstr "Фактурата не може да бъде изтрита."
 
+msgid "This field is required"
+msgstr "Това поле е задължително"
+
 msgid "Town"
 msgstr "Град"
 
@@ -188,6 +206,9 @@ msgstr "Твоето име"
 
 msgid "VAT Number"
 msgstr "ИН по ЗДДС"
+
+msgid "Vat Percent"
+msgstr "Процент ДДС"
 
 msgid "Website"
 msgstr "Уебсайт"

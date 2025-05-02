@@ -3,7 +3,9 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
-use Cake\ORM\Query\SelectQuery;
+use ArrayObject;
+use App\Model\Entity\Invoice;
+use Cake\Event\EventInterface;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
 use Cake\Validation\Validator;
@@ -103,20 +105,20 @@ class InvoicesTable extends Table
             ->notEmptyDate('date');
 
         $validator
-            ->decimal('subtotal')
-            ->requirePresence('subtotal', 'create')
-            ->notEmptyString('subtotal');
-
-        $validator
-            ->decimal('vat')
-            ->requirePresence('vat', 'create')
-            ->notEmptyString('vat');
-
-        $validator
             ->decimal('vat_percent')
             ->requirePresence('vat_percent', 'create')
             ->notEmptyString('vat_percent');
 
+        $validator    
+            ->decimal('subtotal')
+            ->requirePresence('subtotal', 'create')
+            ->notEmptyString('subtotal');
+
+        $validator    
+            ->decimal('vat')
+            ->requirePresence('vat', 'create')
+            ->notEmptyString('vat');
+    
         $validator
             ->decimal('total')
             ->requirePresence('total', 'create')
@@ -132,8 +134,7 @@ class InvoicesTable extends Table
     }
 
     /**
-     * Returns a rules checker object that will be used for validating
-     * application integrity.
+     * Returns a rules checker object that will be used for validating application integrity.
      *
      * @param \Cake\ORM\RulesChecker $rules The rules object to be modified.
      * @return \Cake\ORM\RulesChecker
@@ -145,5 +146,29 @@ class InvoicesTable extends Table
         $rules->add($rules->existsIn(['company_id'], 'Companies'), ['errorField' => 'company_id']);
 
         return $rules;
+    }
+
+    /**
+     * Callback method called before save an entity
+     *
+     * @param \Cake\Event\EventInterface $event The beforeSave event.
+     * @param \App\Model\Entity\Invoice $invoice The entity being saved.
+     * @param \ArrayObject $options The options passed to the save method.
+     * @return void
+     */
+    public function beforeSave(EventInterface $event, Invoice $invoice, ArrayObject $options): void
+    {
+        if ($invoice->isNew() || $invoice->isDirty('items')) {
+            
+            $invoice->subtotal = 0;
+            if (!empty($invoice->items)) {
+                foreach ($invoice->items as $item) {
+                    $invoice->subtotal += $item->quantity * $item->price;
+                }
+            }
+
+            $invoice->vat = $invoice->subtotal * ($invoice->vat_percent / 100);
+            $invoice->total = $invoice->subtotal + $invoice->vat;
+        }
     }
 }
