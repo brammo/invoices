@@ -5,6 +5,7 @@
     "homepage": "https://invoices.reflect-studio.com",
     "require": {
         "php": ">=8.1",
+        "admad/cakephp-sequence": "^4.0",
         "cakephp/authentication": "^3.2",
         "cakephp/cakephp": "5.1.*",
         "cakephp/migrations": "^4.0.0",

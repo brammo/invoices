@@ -1,19 +1,16 @@
 <?php
-/**
- * Plugins configuration
- */
 
 return [
     'DebugKit' => [
-        'onlyDebug' => true
+        'onlyDebug' => true,
     ],
     'Bake' => [
         'onlyCli' => true,
-        'optional' => true
+        'optional' => true,
     ],
     'Migrations' => [
-        'onlyCli' => true
+        'onlyCli' => true,
     ],
-    'BootstrapUI' => [
-    ],
+    'BootstrapUI' => [],
+    'ADmad/Sequence' => [],
 ];
